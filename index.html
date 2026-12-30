@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACKED BY TAPOK</title>
+<style>
+body {
+background:#050505;
+color:#00ff66;
+font-family:monospace;
+text-align:center;
+padding:25px;
+}
+h1 {color:red;font-size:32px}
+button,input {
+padding:15px;
+font-size:18px;
+margin:10px;
+border-radius:8px;
+}
+button {background:#00ff66;border:0}
+input {background:#111;color:white;border:1px solid #00ff66;text-align:center}
+#terminal {text-align:left;white-space:pre-wrap;min-height:120px}
+</style>
+</head>
+<body>
+
+<div id="start">
+<h1>МАША, ЗАЙДИ СЮДА!</h1>
+<p>Для тебя секретное сообщение</p>
+<button onclick="openCode()">ВОЙТИ</button>
+</div>
+
+<div id="login" style="display:none">
+<h1>СЕКРЕТНЫЙ КОД</h1>
+<input id="code" maxlength="4" placeholder="КОД">
+<button onclick="checkCode()">ВВЕСТИ</button>
+<p id="error"></p>
+</div>
+
+<div id="hack" style="display:none">
+<h1>WARNING</h1>
+<h2>СИМУЛЯЦИЯ ВЗЛОМА</h2>
+<p id="terminal"></p>
+<h2 id="percent">0%</h2>
+</div>
+
+<div id="finish" style="display:none">
+<h1>ПОПАЛАСЬ, МАША!</h1>
+<h2>ЭТО БЫЛ ПРАНК!</h2>
+<h2>😂 BY TAPOK</h2>
+</div>
+
+<script>
+function openCode(){
+start.style.display="none";
+login.style.display="block";
+}
+function checkCode(){
+if(document.getElementById("code").value==="5089"){
+login.style.display="none";
+hack.style.display="block";
+run();
+}else{
+document.getElementById("error").innerText="НЕВЕРНЫЙ КОД";
+}
+}
+function run(){
+let p=0;
+let lines=[
+"Запуск шуточной симуляции...",
+"Поиск секретных файлов... [ШУТКА]",
+"Проверка доступа... [ШУТКА]",
+"Загрузка сюрприза...",
+"Подготовка сообщения для Маши..."
+];
+let t=setInterval(()=>{
+document.getElementById("terminal").innerText+=lines[p%lines.length]+"\n";
+p++;
+document.getElementById("percent").innerText=(p*20)+"%";
+if(p===5){
+clearInterval(t);
+setTimeout(()=>{
+hack.style.display="none";
+finish.style.display="block";
+},1000);
+}
+},700);
+}
+</script>
+</body>
+</html>
